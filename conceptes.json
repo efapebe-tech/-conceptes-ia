@@ -1,0 +1,133 @@
+{
+  "actualitzat": "2026-01-03T08:59:38.246823",
+  "total_conceptes": 19,
+  "conceptes": [
+    {
+      "titol": "ChatGPT (OpenAI)",
+      "id": 1
+    },
+    {
+      "titol": "Claude (Anthropic)",
+      "id": 2
+    },
+    {
+      "titol": "ClickUp",
+      "id": 3
+    },
+    {
+      "titol": "Copilot (Microsoft)",
+      "id": 4
+    },
+    {
+      "titol": "DeepInfra",
+      "id": 5
+    },
+    {
+      "titol": "Gemini (Google)",
+      "id": 6
+    },
+    {
+      "titol": "GitHub",
+      "id": 7
+    },
+    {
+      "titol": "Google Colab",
+      "id": 8
+    },
+    {
+      "titol": "Google Maps Platform",
+      "id": 9
+    },
+    {
+      "titol": "Groq",
+      "id": 10
+    },
+    {
+      "titol": "Hugging Face",
+      "id": 11
+    },
+    {
+      "titol": "Kaggle",
+      "id": 12
+    },
+    {
+      "titol": "MyMap.ai",
+      "id": 13
+    },
+    {
+      "titol": "OpenCV",
+      "id": 14
+    },
+    {
+      "titol": "Perplexity",
+      "id": 15
+    },
+    {
+      "titol": "PyTorch",
+      "id": 16
+    },
+    {
+      "titol": "TensorFlow",
+      "id": 17
+    },
+    {
+      "titol": "YOLO",
+      "id": 18
+    },
+    {
+      "titol": "spaCy",
+      "id": 19
+    }
+  ],
+  "categories_trobades": 8,
+  "categories": [
+    {
+      "id": "models",
+      "nom": "🤖 Models d\\",
+      "color": "#666666",
+      "icona": "📁"
+    },
+    {
+      "id": "frameworks",
+      "nom": "⚙️ Frameworks",
+      "color": "#666666",
+      "icona": "📁"
+    },
+    {
+      "id": "tools",
+      "nom": "🔧 Eines",
+      "color": "#666666",
+      "icona": "📁"
+    },
+    {
+      "id": "vision",
+      "nom": "👁️ Computer Vision",
+      "color": "#666666",
+      "icona": "📁"
+    },
+    {
+      "id": "nlp",
+      "nom": "💬 NLP",
+      "color": "#666666",
+      "icona": "📁"
+    },
+    {
+      "id": "maps",
+      "nom": "🗺️ Mapes IA",
+      "color": "#666666",
+      "icona": "📁"
+    },
+    {
+      "id": "learning",
+      "nom": "📚 Aprenentatge",
+      "color": "#666666",
+      "icona": "📁"
+    },
+    {
+      "id": "datasets",
+      "nom": "📊 Datasets",
+      "color": "#666666",
+      "icona": "📁"
+    }
+  ]
+}
