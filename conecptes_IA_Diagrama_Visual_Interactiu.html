@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema Modular d'Intel·ligència Artificial</title>
+    <style>
+:root {
+    --color-primary: #2563EB;
+    --color-secondary: #7C3AED;
+    --color-accent: #059669;
+    --color-neutral: #475569;
+    --color-danger: #DC2626;
+    --color-warning: #D97706;
+    --color-info: #0891B2;
+    --color-background: #F8FAFC;
+    --color-surface: #FFFFFF;
+    --color-border: #E2E8F0;
+    --color-text: #1E293B;
+    --color-text-light: #64748B;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.app-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: var(--color-surface);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+/* Header */
+.header {
+    padding: 40px 32px;
+    text-align: center;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    color: white;
+    position: relative;
+}
+
+.header h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin-bottom: 12px;
+}
+
+.header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    font-weight: 400;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Sistema de categories */
+.categorias-sistema {
+    padding: 30px;
+    background: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.categorias-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.categoria-btn {
+    padding: 14px 20px;
+    background: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-text);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.categoria-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-primary);
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.1);
+}
+
+.categoria-btn.active {
+    background: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+}
+
+/* Contingut principal */
+.contenido-principal {
+    padding: 40px;
+    min-height: 600px;
+}
+
+/* Sistema de targetes */
+.contenedor-categoria {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.contenedor-categoria.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.titulo-categoria {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: var(--color-text);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--color-border);
+}
+
+/* Grid de targetes */
+.targetas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.targeta {
+    background: var(--color-surface);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    border-top: 6px solid;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.targeta:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.targeta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: inherit;
+    opacity: 0.2;
+}
+
+.targeta h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--color-text);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.targeta p {
+    font-size: 1rem;
+    color: var(--color-text-light);
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.targeta .acciones {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.targeta .btn-visitar {
+    padding: 10px 20px;
+    background: var(--color-primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.targeta .btn-visitar:hover {
+    background: #1D4ED8;
+    transform: translateY(-2px);
+}
+
+.targeta .btn-eliminar {
+    padding: 10px 20px;
+    background: rgba(220, 38, 38, 0.1);
+    color: var(--color-danger);
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.targeta .btn-eliminar:hover {
+    background: rgba(220, 38, 38, 0.2);
+}
+
+/* Etiquetes */
+.etiqueta {
+    display: inline-block;
+    padding: 6px 12px;
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--color-primary);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* Sistema d'afegir */
+.sistema-agregar {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(124, 58, 237, 0.05) 100%);
+    padding: 40px;
+    border-radius: 20px;
+    margin-top: 50px;
+    border: 2px dashed var(--color-border);
+}
+
+.sistema-agregar h3 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: var(--color-text);
+    text-align: center;
+}
+
+.form-agregar-avanzado {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.form-grid-avanzado {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.form-group-avanzado {
+    margin-bottom: 25px;
+}
+
+.form-group-avanzado label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 10px;
+}
+
+.form-group-avanzado input,
+.form-group-avanzado textarea,
+.form-group-avanzado select {
+    width: 100%;
+    padding: 15px 20px;
+    border: 2px solid var(--color-border);
+    border-radius: 12px;
+    font-size: 1rem;
+    color: var(--color-text);
+    background: var(--color-surface);
+    transition: all 0.3s ease;
+}
+
+.form-group-avanzado input:focus,
+.form-group-avanzado textarea:focus,
+.form-group-avanzado select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+
+.form-group-avanzado textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.btn-agregar {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    color: white;
+    border: none;
+    padding: 18px 45px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: block;
+    margin: 40px auto 0;
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+}
+
+.btn-agregar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(37, 99, 235, 0.3);
+}
+
+/* Footer */
+.footer {
+    padding: 30px;
+    text-align: center;
+    background: var(--color-background);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+}
+
+/* Responsiu */
+@media (max-width: 1024px) {
+    .targetas-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .app-container {
+        border-radius: 16px;
+    }
+    
+    .header {
+        padding: 30px 20px;
+    }
+    
+    .header h1 {
+        font-size: 2.2rem;
+    }
+    
+    .contenido-principal {
+        padding: 30px 20px;
+    }
+    
+    .categorias-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 10px;
+    }
+    
+    .targetas-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .sistema-agregar {
+        padding: 30px 20px;
+    }
+    
+    .form-grid-avanzado {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Animacions */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.targeta {
+    animation: slideIn 0.4s ease forwards;
+}
+
+.targeta:nth-child(2) { animation-delay: 0.1s; }
+.targeta:nth-child(3) { animation-delay: 0.2s; }
+.targeta:nth-child(4) { animation-delay: 0.3s; }
+.targeta:nth-child(5) { animation-delay: 0.4s; }
+.targeta:nth-child(6) { animation-delay: 0.5s; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <h1>🧠 Sistema Modular d'IA</h1>
+            <p>Organitza totes les eines i conceptes d'Intel·ligència Artificial en categories</p>
+        </div>
+        
+        <!-- Sistema de categories -->
+        <div class="categorias-sistema">
+            <div class="categorias-grid" id="categorias-container">
+                <!-- Les categories es generen automàticament amb JavaScript -->
+            </div>
+        </div>
+        
+        <!-- Contingut principal -->
+        <div class="contenido-principal">
+            <!-- Els contenidors de categoria es generen automàticament -->
+            <div id="contenedores-categorias"></div>
+        </div>
+        
+        <!-- Sistema per afegir nou contingut -->
+        <div class="sistema-agregar">
+            <h3>➕ Afegir nova eina o concepte</h3>
+            <form id="form-agregar-avanzado" class="form-agregar-avanzado">
+                <div class="form-grid-avanzado">
+                    <div class="form-group-avanzado">
+                        <label for="nueva-categoria">Categoria</label>
+                        <select id="nueva-categoria" required>
+                            <option value="">Selecciona o crea una categoria</option>
+                            <!-- Les opcions es generen automàticament -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group-avanzado">
+                        <label for="nuevo-titulo">Títol</label>
+                        <input type="text" id="nuevo-titulo" placeholder="Ex: ChatGPT, TensorFlow, etc." required>
+                    </div>
+                    
+                    <div class="form-group-avanzado">
+                        <label for="nuevo-enlace">Enllaç (opcional)</label>
+                        <input type="url" id="nuevo-enlace" placeholder="https://...">
+                    </div>
+                </div>
+                
+                <div class="form-group-avanzado">
+                    <label for="nueva-descripcion">Descripció</label>
+                    <textarea id="nueva-descripcion" rows="4" placeholder="Descriu l'eina, concepte o recurs..." required></textarea>
+                </div>
+                
+                <button type="submit" class="btn-agregar">➕ Afegir al Sistema</button>
+            </form>
+        </div>
+        
+        <div class="footer">
+            <p>Sistema Modular d'IA • Tot el contingut es guarda automàticament al teu navegador</p>
+        </div>
+    </div>
+
+    <script>
+        // Sistema de dades modular
+        const sistemaIA = {
+            // Categories predefinides amb colors
+            categorias: {
+                'models': { nombre: '🤖 Models d\'IA', color: '#2563EB', icon: '🤖' },
+                'frameworks': { nombre: '⚙️ Frameworks', color: '#7C3AED', icon: '⚙️' },
+                'tools': { nombre: '🔧 Eines', color: '#059669', icon: '🔧' },
+                'vision': { nombre: '👁️ Computer Vision', color: '#DC2626', icon: '👁️' },
+                'nlp': { nombre: '💬 NLP', color: '#0891B2', icon: '💬' },
+                'maps': { nombre: '🗺️ Mapes IA', color: '#D97706', icon: '🗺️' },
+                'learning': { nombre: '📚 Aprenentatge', color: '#8B5CF6', icon: '📚' },
+                'datasets': { nombre: '📊 Datasets', color: '#10B981', icon: '📊' }
+            },
+            
+            // Contingut inicial
+            contenido: {
+                'models': [
+                    { 
+                        titulo: 'ChatGPT (OpenAI)', 
+                        descripcion: 'Model de llenguatge avançat per converses i resolució de tasques.', 
+                        enlace: 'https://chat.openai.com',
+                        etiqueta: 'LLM'
+                    },
+                    { 
+                        titulo: 'Claude (Anthropic)', 
+                        descripcion: 'Assistent AI centrat en seguretat i rendiment empresarial.', 
+                        enlace: 'https://claude.ai',
+                        etiqueta: 'Assistent'
+                    },
+                    { 
+                        titulo: 'Gemini (Google)', 
+                        descripcion: 'Model multimodal de Google que entén text, imatges i vídeo.', 
+                        enlace: 'https://gemini.google.com',
+                        etiqueta: 'Multimodal'
+                    },
+                    { 
+                        titulo: 'Copilot (Microsoft)', 
+                        descripcion: 'Assistent de codi integrat a Visual Studio Code i GitHub.', 
+                        enlace: 'https://github.com/features/copilot',
+                        etiqueta: 'Codi'
+                    }
+                ],
+                'frameworks': [
+                    { 
+                        titulo: 'TensorFlow', 
+                        descripcion: 'Framework de Google per construir i entrenar models de ML.', 
+                        enlace: 'https://tensorflow.org',
+                        etiqueta: 'ML'
+                    },
+                    { 
+                        titulo: 'PyTorch', 
+                        descripcion: 'Framework de Facebook preferit per la recerca en deep learning.', 
+                        enlace: 'https://pytorch.org',
+                        etiqueta: 'DL'
+                    }
+                ],
+                'tools': [
+                    { 
+                        titulo: 'GitHub', 
+                        descripcion: 'Plataforma per hostatjar codi, col·laborar i controlar versions.', 
+                        enlace: 'https://github.com',
+                        etiqueta: 'Col·laboració'
+                    },
+                    { 
+                        titulo: 'Google Colab', 
+                        descripcion: 'Entorn de Jupyter Notebooks gratuït amb suport GPU/TPU.', 
+                        enlace: 'https://colab.research.google.com',
+                        etiqueta: 'Notebooks'
+                    },
+                    { 
+                        titulo: 'ClickUp', 
+                        descripcion: 'Plataforma de gestió de projectes amb integracions d\'IA.', 
+                        enlace: 'https://clickup.com',
+                        etiqueta: 'Productivitat'
+                    }
+                ],
+                'vision': [
+                    { 
+                        titulo: 'OpenCV', 
+                        descripcion: 'Llibreria líder per visió per computador amb suport múltiple.', 
+                        enlace: 'https://opencv.org',
+                        etiqueta: 'Computer Vision'
+                    },
+                    { 
+                        titulo: 'YOLO', 
+                        descripcion: 'Sistema de detecció d\'objectes en temps real.', 
+                        enlace: 'https://pjreddie.com/darknet/yolo/',
+                        etiqueta: 'Object Detection'
+                    }
+                ],
+                'nlp': [
+                    { 
+                        titulo: 'spaCy', 
+                        descripcion: 'Llibreria industrial per processament de llenguatge natural.', 
+                        enlace: 'https://spacy.io',
+                        etiqueta: 'NLP'
+                    },
+                    { 
+                        titulo: 'Hugging Face', 
+                        descripcion: 'Plataforma amb milers de models de llenguatge preentrenats.', 
+                        enlace: 'https://huggingface.co',
+                        etiqueta: 'Models'
+                    }
+                ],
+                'maps': [
+                    { 
+                        titulo: 'MyMap.ai', 
+                        descripcion: 'Plataforma per crear mapes intel·ligents amb anàlisi de dades i IA.', 
+                        enlace: 'https://mymap.ai',
+                        etiqueta: 'Mapes IA'
+                    },
+                    { 
+                        titulo: 'Google Maps Platform', 
+                        descripcion: 'APIs per mapes, rutes i llocs amb funcions d\'IA.', 
+                        enlace: 'https://mapsplatform.google.com',
+                        etiqueta: 'Geolocalització'
+                    }
+                ],
+                'learning': [
+                    { 
+                        titulo: 'Perplexity', 
+                        descripcion: 'Cercador d\'IA amb respostes citades i actualitzades.', 
+                        enlace: 'https://perplexity.ai',
+                        etiqueta: 'Cerca'
+                    },
+                    { 
+                        titulo: 'DeepInfra', 
+                        descripcion: 'Plataforma per executar models d\'IA a gran escala.', 
+                        enlace: 'https://deepinfra.com',
+                        etiqueta: 'Infraestructura'
+                    },
+                    { 
+                        titulo: 'Groq', 
+                        descripcion: 'Infraestructura d\'IA amb processadors LPU per respostes ultra-ràpides.', 
+                        enlace: 'https://groq.com',
+                        etiqueta: 'Rendiment'
+                    }
+                ],
+                'datasets': [
+                    { 
+                        titulo: 'Kaggle', 
+                        descripcion: 'Plataforma amb datasets, competicions i notebooks per data science.', 
+                        enlace: 'https://kaggle.com',
+                        etiqueta: 'Comunitat'
+                    }
+                ]
+            }
+        };
+
+        // Inicialitzar el sistema
+        function inicializarSistema() {
+            generarCategorias();
+            generarContenidoCategorias();
+            cargarDesdeLocalStorage();
+            seleccionarPrimeraCategoria();
+        }
+
+        // Generar botons de categories
+        function generarCategorias() {
+            const container = document.getElementById('categorias-container');
+            const select = document.getElementById('nueva-categoria');
+            
+            container.innerHTML = '';
+            select.innerHTML = '<option value="">Selecciona o crea una categoria</option>';
+            
+            Object.keys(sistemaIA.categorias).forEach(catId => {
+                const cat = sistemaIA.categorias[catId];
+                
+                // Botó de categoria
+                const btn = document.createElement('button');
+                btn.className = 'categoria-btn';
+                btn.dataset.categoria = catId;
+                btn.innerHTML = `${cat.icon} ${cat.nombre}`;
+                btn.onclick = () => seleccionarCategoria(catId);
+                container.appendChild(btn);
+                
+                // Opció al select
+                const option = document.createElement('option');
+                option.value = catId;
+                option.textContent = `${cat.icon} ${cat.nombre}`;
+                select.appendChild(option);
+            });
+            
+            // Opció per crear nova categoria
+            const nuevaOption = document.createElement('option');
+            nuevaOption.value = '_nueva';
+            nuevaOption.textContent = '➕ Crear nova categoria';
+            select.appendChild(nuevaOption);
+        }
+
+        // Generar contingut de categories
+        function generarContenidoCategorias() {
+            const container = document.getElementById('contenedores-categorias');
+            container.innerHTML = '';
+            
+            Object.keys(sistemaIA.categorias).forEach(catId => {
+                const cat = sistemaIA.categorias[catId];
+                
+                const div = document.createElement('div');
+                div.className = 'contenedor-categoria';
+                div.id = `contenedor-${catId}`;
+                div.innerHTML = `
+                    <h2 class="titulo-categoria">
+                        <span style="color: ${cat.color}">${cat.icon}</span>
+                        ${cat.nombre}
+                    </h2>
+                    <div class="targetas-grid" id="targetas-${catId}">
+                        <!-- Les targetes s'afegeixen aquí -->
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // Actualitzar contingut d'una categoria
+        function actualizarCategoria(catId) {
+            const container = document.getElementById(`targetas-${catId}`);
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            if (sistemaIA.contenido[catId]) {
+                sistemaIA.contenido[catId].forEach((item, index) => {
+                    const targeta = document.createElement('div');
+                    targeta.className = 'targeta';
+                    targeta.style.borderTopColor = sistemaIA.categorias[catId].color;
+                    targeta.style.animationDelay = `${index * 0.1}s`;
+                    
+                    targeta.innerHTML = `
+                        ${item.etiqueta ? `<span class="etiqueta">${item.etiqueta}</span>` : ''}
+                        <h3>${item.titulo}</h3>
+                        <p>${item.descripcion}</p>
+                        <div class="acciones">
+                            ${item.enlace ? `<a href="${item.enlace}" target="_blank" class="btn-visitar">🌐 Visitar</a>` : ''}
+                            <button class="btn-eliminar" onclick="eliminarContenido('${catId}', ${index})">🗑️ Eliminar</button>
+                        </div>
+                    `;
+                    
+                    container.appendChild(targeta);
+                });
+            }
+            
+            // Si no hi ha contingut, mostrar missatge
+            if (!sistemaIA.contenido[catId] || sistemaIA.contenido[catId].length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 60px 20px; color: var(--color-text-light);">
+                        <div style="font-size: 3rem; margin-bottom: 20px;">📭</div>
+                        <h3 style="margin-bottom: 15px;">No hi ha contingut</h3>
+                        <p>Afegeix la primera eina o concepte d'aquesta categoria!</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Seleccionar categoria
+        function seleccionarCategoria(catId) {
+            // Desactivar tots els botons
+            document.querySelectorAll('.categoria-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Activar el botó seleccionat
+            document.querySelector(`.categoria-btn[data-categoria="${catId}"]`).classList.add('active');
+            
+            // Amagar tots els contenidors
+            document.querySelectorAll('.contenedor-categoria').forEach(cont => {
+                cont.classList.remove('active');
+            });
+            
+            // Mostrar el contenidor seleccionat
+            document.getElementById(`contenedor-${catId}`).classList.add('active');
+        }
+
+        // Seleccionar primera categoria
+        function seleccionarPrimeraCategoria() {
+            const primeraCat = Object.keys(sistemaIA.categorias)[0];
+            if (primeraCat) {
+                seleccionarCategoria(primeraCat);
+            }
+        }
+
+        // Afegir nou contingut
+        document.getElementById('form-agregar-avanzado').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const catId = document.getElementById('nueva-categoria').value;
+            const titulo = document.getElementById('nuevo-titulo').value;
+            const descripcion = document.getElementById('nueva-descripcion').value;
+            const enlace = document.getElementById('nuevo-enlace').value;
+            
+            if (!catId || !titulo || !descripcion) {
+                alert('Si us plau, omple tots els camps obligatoris');
+                return;
+            }
+            
+            let categoriaFinal = catId;
+            
+            // Si és "crear nova categoria"
+            if (catId === '_nueva') {
+                const nombreCategoria = prompt('Nom de la nova categoria:');
+                if (!nombreCategoria) return;
+                
+                categoriaFinal = nombreCategoria.toLowerCase().replace(/[^a-z0-9]/g, '_');
+                
+                // Afegir nova categoria
+                sistemaIA.categorias[categoriaFinal] = {
+                    nombre: nombreCategoria,
+                    color: '#666666',
+                    icon: '📁'
+                };
+                
+                // Inicialitzar array de contingut
+                if (!sistemaIA.contenido[categoriaFinal]) {
+                    sistemaIA.contenido[categoriaFinal] = [];
+                }
+                
+                // Regenerar interfície
+                generarCategorias();
+                generarContenidoCategorias();
+            }
+            
+            // Afegir contingut
+            if (!sistemaIA.contenido[categoriaFinal]) {
+                sistemaIA.contenido[categoriaFinal] = [];
+            }
+            
+            sistemaIA.contenido[categoriaFinal].unshift({
+                titulo,
+                descripcion,
+                enlace,
+                etiqueta: categorizarEtiqueta(titulo)
+            });
+            
+            // Actualitzar interfície
+            actualizarCategoria(categoriaFinal);
+            guardarEnLocalStorage();
+            
+            // Netejar formulari
+            this.reset();
+            
+            // Seleccionar la categoria on s'ha afegit
+            seleccionarCategoria(categoriaFinal);
+            
+            // Missatge de confirmació
+            alert(`✅ "${titulo}" afegit a ${sistemaIA.categorias[categoriaFinal].nombre}!`);
+        });
+
+        // Funció per categoritzar automàticament etiquetes
+        function categorizarEtiqueta(titulo) {
+            const tituloLower = titulo.toLowerCase();
+            
+            if (tituloLower.includes('chat') || tituloLower.includes('gpt')) return 'Chat';
+            if (tituloLower.includes('vision') || tituloLower.includes('opencv')) return 'Vision';
+            if (tituloLower.includes('map') || tituloLower.includes('geo')) return 'Mapes';
+            if (tituloLower.includes('learn') || tituloLower.includes('train')) return 'ML';
+            if (tituloLower.includes('deep') || tituloLower.includes('neural')) return 'DL';
+            if (tituloLower.includes('code') || tituloLower.includes('github')) return 'Codi';
+            if (tituloLower.includes('data') || tituloLower.includes('set')) return 'Dades';
+            
+            return 'AI';
+        }
+
+        // Eliminar contingut
+        function eliminarContenido(catId, index) {
+            if (confirm(`Segur que vols eliminar "${sistemaIA.contenido[catId][index].titulo}"?`)) {
+                sistemaIA.contenido[catId].splice(index, 1);
+                actualizarCategoria(catId);
+                guardarEnLocalStorage();
+            }
+        }
+
+        // Guardar a localStorage
+        function guardarEnLocalStorage() {
+            localStorage.setItem('sistemaIA', JSON.stringify({
+                categorias: sistemaIA.categorias,
+                contenido: sistemaIA.contenido
+            }));
+        }
+
+        // Carregar des de localStorage
+        function cargarDesdeLocalStorage() {
+            const guardado = localStorage.getItem('sistemaIA');
+            if (guardado) {
+                const datos = JSON.parse(guardado);
+                
+                // Fusionar categories (mantenir predefinides i afegir noves)
+                Object.assign(sistemaIA.categorias, datos.categorias);
+                
+                // Fusionar contingut
+                Object.keys(datos.contenido).forEach(catId => {
+                    sistemaIA.contenido[catId] = datos.contenido[catId];
+                });
+            }
+            
+            // Actualitzar totes les categories
+            Object.keys(sistemaIA.categorias).forEach(catId => {
+                actualizarCategoria(catId);
+            });
+        }
+
+        // Exportar dades
+        function exportarDatos() {
+            const datos = {
+                categorias: sistemaIA.categorias,
+                contenido: sistemaIA.contenido,
+                fecha: new Date().toISOString()
+            };
+            
+            const blob = new Blob([JSON.stringify(datos, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `sistema-ia-backup-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Inicialitzar al carregar
+        document.addEventListener('DOMContentLoaded', inicializarSistema);
+        
+        // Añadir botón de exportar al footer
+        document.querySelector('.footer').innerHTML += `
+            <p style="margin-top: 10px;">
+                <button onclick="exportarDatos()" style="
+                    background: var(--color-primary);
+                    color: white;
+                    border: none;
+                    padding: 8px 16px;
+                    border-radius: 6px;
+                    cursor: pointer;
+                    font-size: 0.9rem;
+                ">💾 Exportar dades</button>
+            </p>
+        `;
+    </script>
+</body>
+</html>

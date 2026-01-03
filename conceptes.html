@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <title>Els meus Conceptes d'IA</title>
+    <style>
+        body { font-family: Arial; max-width: 800px; margin: 40px auto; padding: 20px; }
+        .concepte { background: #f5f9ff; padding: 20px; margin: 20px 0; border-radius: 10px; border-left: 5px solid #4a6fa5; }
+        .concepte h3 { color: #2c5282; margin-top: 0; }
+        .concepte a { color: #2b6cb0; text-decoration: none; }
+        .concepte a:hover { text-decoration: underline; }
+        form { background: #e6f7ff; padding: 20px; border-radius: 10px; margin-top: 40px; }
+        input, textarea { width: 100%; padding: 10px; margin: 5px 0 15px 0; border: 1px solid #ccc; border-radius: 5px; }
+        button { background: #2b6cb0; color: white; padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>📚 Els meus Conceptes d'IA</h1>
+    <p>Conceptes que vas aprenent - Es guarden automàticament</p>
+
+    <div id="conceptes-container">
+        <div class="concepte">
+            <h3>Codepen</h3>
+            <p>Editor de codi online gratuït per provar HTML, CSS i JavaScript directament al navegador.</p>
+            <a href="https://codepen.io" target="_blank">Obrir Codepen</a>
+        </div>
+    </div>
+
+    <form id="nou-concepte-form">
+        <h3>➕ Afegir nou concepte</h3>
+        <input type="text" id="titol" placeholder="Títol del concepte (ex: Machine Learning)" required>
+        <textarea id="descripcio" placeholder="Descripció breu..." rows="3" required></textarea>
+        <input type="url" id="enllac" placeholder="Enllaç (opcional) - https://...">
+        <button type="submit">Guardar Concepte</button>
+    </form>
+
+    <script>
+        // Carregar conceptes guardats
+        function carregarConceptes() {
+            const guardats = localStorage.getItem('conceptesIA');
+            if (guardats) {
+                document.getElementById('conceptes-container').innerHTML = guardats;
+            }
+        }
+        
+        // Guardar nou concepte
+        document.getElementById('nou-concepte-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const titol = document.getElementById('titol').value;
+            const descripcio = document.getElementById('descripcio').value;
+            const enllac = document.getElementById('enllac').value;
+            
+            const nouConcepte = `
+                <div class="concepte">
+                    <h3>${titol}</h3>
+                    <p>${descripcio}</p>
+                    ${enllac ? `<a href="${enllac}" target="_blank">Obrir enllaç</a>` : ''}
+                </div>
+            `;
+            
+            // Afegir al principi
+            const container = document.getElementById('conceptes-container');
+            container.innerHTML = nouConcepte + container.innerHTML;
+            
+            // Guardar a localStorage
+            localStorage.setItem('conceptesIA', container.innerHTML);
+            
+            // Netejar formulari
+            this.reset();
+            
+            alert('Concepte afegit!');
+        });
+        
+        // Carregar quan s'obri la pàgina
+        carregarConceptes();
+    </script>
+</body>
+</html>

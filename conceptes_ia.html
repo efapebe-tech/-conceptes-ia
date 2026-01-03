@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <title>Ecosistema IA - Jerarquia Visual</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 50px;
+            font-size: 2.8em;
+        }
+
+        /* Jerarquia principal */
+        .niveles {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            min-height: 500px;
+            margin: 60px 0;
+        }
+
+        .nivel {
+            position: relative;
+            width: 32%;
+        }
+
+        /* Títols de nivell */
+        .nivel-titulo {
+            text-align: center;
+            font-size: 1.5em;
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .nivel-1 .nivel-titulo { background: #4CAF50; }
+        .nivel-2 .nivel-titulo { background: #2196F3; }
+        .nivel-3 .nivel-titulo { background: #9C27B0; }
+
+        /* Nodes jeràrquics */
+        .nodo {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border: 3px solid;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .nodo:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .nodo-ia { border-color: #4CAF50; }
+        .nodo-ml { border-color: #2196F3; }
+        .nodo-dl { border-color: #9C27B0; }
+        .nodo-tool { border-color: #FF9800; }
+
+        /* Subnodes (dins dels nodes principals) */
+        .subnodos {
+            margin-top: 15px;
+            padding-left: 20px;
+            border-left: 2px dashed #ddd;
+        }
+
+        .subnodo {
+            background: #f8f9fa;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+
+        /* Fletxes i connexions */
+        .conexiones-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .conexion {
+            position: absolute;
+            background: linear-gradient(to right, #4CAF50, #2196F3);
+            height: 4px;
+            transform-origin: 0 0;
+            z-index: -1;
+        }
+
+        .conexion::after {
+            content: '→';
+            position: absolute;
+            right: -15px;
+            top: -12px;
+            color: #2196F3;
+            font-size: 20px;
+        }
+
+        /* Herramientas dins nodes */
+        .herramientas {
+            margin-top: 15px;
+        }
+
+        .herramienta {
+            background: #f1f8ff;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 6px;
+            font-size: 0.9em;
+            border-left: 3px solid #4a6fa5;
+        }
+
+        /* Eines de suport */
+        .herramientas-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        /* Formulari */
+        .form-container {
+            background: #f8fbff;
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 60px;
+            border: 3px dashed #4a6fa5;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0 25px 0;
+            border: 2px solid #c5d5ff;
+            border-radius: 10px;
+            font-size: 1em;
+            background: white;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px 35px;
+            border-radius: 12px;
+            font-size: 1.1em;
+            cursor: pointer;
+            font-weight: bold;
+            display: block;
+            margin: 20px auto;
+        }
+
+        /* Responsiu */
+        @media (max-width: 1100px) {
+            .niveles {
+                flex-direction: column;
+            }
+            
+            .nivel {
+                width: 100%;
+                margin-bottom: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌐 Ecosistema d'IA - Jerarquia Visual</h1>
+        
+        <div class="niveles">
+            <!-- Nivell 1: IA -->
+            <div class="nivel nivel-1">
+                <div class="nivel-titulo">🧠 Nivell 1: IA</div>
+                <div class="nodo nodo-ia">
+                    <h3>Intel·ligència Artificial</h3>
+                    <p>Programari intel·ligent que imita el pensament humà</p>
+                    
+                    <div class="subnodos">
+                        <div class="subnodo" style="border-left-color: #4CAF50;">
+                            <strong>Regles lògiques</strong>
+                            <p>Decisions basades en condicions</p>
+                        </div>
+                        <div class="subnodo" style="border-left-color: #4CAF50;">
+                            <strong>Sistemes experts</strong>
+                            <p>Bases de coneixement especialitzat</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Nivell 2: Machine Learning -->
+            <div class="nivel nivel-2">
+                <div class="nivel-titulo">📚 Nivell 2: Machine Learning</div>
+                <div class="nodo nodo-ml">
+                    <h3>Machine Learning</h3>
+                    <p>Aprèn automàticament de dades</p>
+                    
+                    <div class="herramientas">
+                        <div class="herramienta">
+                            <strong>Scikit-learn</strong>
+                            <p>Llibreria per ML bàsic</p>
+                            <a href="https://scikit-learn.org" target="_blank">🔗 Obrir</a>
+                        </div>
+                        <div class="herramienta">
+                            <strong>Pandas</strong>
+                            <p>Manipulació de dades</p>
+                            <a href="https://pandas.pydata.org" target="_blank">🔗 Obrir</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Nivell 3: Deep Learning -->
+            <div class="nivel nivel-3">
+                <div class="nivel-titulo">⚡ Nivell 3: Deep Learning</div>
+                <div class="nodo nodo-dl">
+                    <h3>Deep Learning</h3>
+                    <p>Xarxes neuronals profundes</p>
+                    
+                    <div class="herramientas">
+                        <div class="herramienta">
+                            <strong>TensorFlow</strong>
+                            <p>Llibreria de Google</p>
+                            <a href="https://tensorflow.org" target="_blank">🔗 Obrir</a>
+                        </div>
+                        <div class="herramienta">
+                            <strong>PyTorch</strong>
+                            <p>Llibreria de Facebook</p>
+                            <a href="https://pytorch.org" target="_blank">🔗 Obrir</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contenidor per connexions -->
+            <div class="conexiones-container" id="conexiones"></div>
+        </div>
+        
+        <!-- Eines Generals -->
+        <div style="text-align: center; margin: 40px 0;">
+            <h2>🔧 Eines de Suport</h2>
+            <div class="herramientas-container" id="herramientas-container">
+                <div class="nodo nodo-tool">
+                    <h3>GitHub</h3>
+                    <p>Control de versions i col·laboració</p>
+                    <a href="https://github.com" target="_blank">🔗 Obrir</a>
+                </div>
+                <div class="nodo nodo-tool">
+                    <h3>Google Colab</h3>
+                    <p>Entorn de proves al núvol</p>
+                    <a href="https://colab.research.google.com" target="_blank">🔗 Obrir</a>
+                </div>
+                <div class="nodo nodo-tool">
+                    <h3>Kaggle</h3>
+                    <p>Competitions i datasets</p>
+                    <a href="https://kaggle.com" target="_blank">🔗 Obrir</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Formulari per afegir nous nodes -->
+        <div class="form-container">
+            <h3>➕ Afegir nou element a l'ecosistema</h3>
+            <form id="form-nodo">
+                <input type="text" id="nodo-titulo" placeholder="Títol (ex: Computer Vision)" required>
+                <textarea id="nodo-descripcion" placeholder="Descripció breu..." rows="2" required></textarea>
+                
+                <select id="nodo-categoria">
+                    <option value="ia">🧠 Nivell IA</option>
+                    <option value="ml">📚 Nivell ML</option>
+                    <option value="dl">⚡ Nivell DL</option>
+                    <option value="tool">🔧 Eines</option>
+                </select>
+                
+                <input type="url" id="nodo-enlace" placeholder="Enllaç (opcional)">
+                
+                <button type="submit">Afegir Element</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Generar connexions entre nodes
+        function crearConexiones() {
+            const contenedor = document.getElementById('conexiones');
+            contenedor.innerHTML = '';
+            
+            // Connexió: IA → ML
+            crearConexion('nivel-1', 'nivel-2', contenedor);
+            
+            // Connexió: ML → DL
+            crearConexion('nivel-2', 'nivel-3', contenedor);
+            
+            // Connexió: ML → Eines
+            crearConexion('nivel-2', 'herramientas-container', contenedor);
+        }
+
+        function crearConexion(origenClass, destinoClass, contenedor) {
+            const origen = document.querySelector('.' + origenClass);
+            const destino = document.querySelector('.' + destinoClass);
+            
+            if (!origen || !destino) return;
+            
+            const origenRect = origen.getBoundingClientRect();
+            const destinoRect = destino.getBoundingClientRect();
+            const contenedorRect = contenedor.getBoundingClientRect();
+            
+            const x1 = origenRect.right - contenedorRect.left - 40;
+            const y1 = origenRect.top + origenRect.height/2 - contenedorRect.top;
+            const x2 = destinoRect.left - contenedorRect.left + 40;
+            const y2 = destinoRect.top + destinoRect.height/2 - contenedorRect.top;
+            
+            const length = Math.sqrt((x2-x1)*(x2-x1) + (y2-y1)*(y2-y1));
+            const angle = Math.atan2(y2-y1, x2-x1) * 180 / Math.PI;
+            
+            const conexion = document.createElement('div');
+            conexion.className = 'conexion';
+            conexion.style.width = length + 'px';
+            conexion.style.left = x1 + 'px';
+            conexion.style.top = y1 + 'px';
+            conexion.style.transform = `rotate(${angle}deg)`;
+            
+            contenedor.appendChild(conexion);
+        }
+
+        // Sistema per afegir nous elements
+        document.getElementById('form-nodo').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const titulo = document.getElementById('nodo-titulo').value;
+            const descripcion = document.getElementById('nodo-descripcion').value;
+            const categoria = document.getElementById('nodo-categoria').value;
+            const enlace = document.getElementById('nodo-enlace').value;
+            
+            // Determinar on afegir
+            let destino;
+            let color;
+            
+            switch(categoria) {
+                case 'ia':
+                    destino = document.querySelector('.nivel-1 .subnodos');
+                    color = '#4CAF50';
+                    break;
+                case 'ml':
+                    destino = document.querySelector('.nivel-2 .herramientas');
+                    color = '#2196F3';
+                    break;
+                case 'dl':
+                    destino = document.querySelector('.nivel-3 .herramientas');
+                    color = '#9C27B0';
+                    break;
+                case 'tool':
+                    destino = document.getElementById('herramientas-container');
+                    color = '#FF9800';
+                    break;
+            }
+            
+            if (destino) {
+                if (categoria === 'tool') {
+                    // Per eines, crear un node gran
+                    const nuevoNodo = document.createElement('div');
+                    nuevoNodo.className = 'nodo nodo-tool';
+                    nuevoNodo.innerHTML = `
+                        <h3>${titulo}</h3>
+                        <p>${descripcion}</p>
+                        ${enlace ? `<a href="${enlace}" target="_blank">🔗 Obrir</a>` : ''}
+                    `;
+                    destino.appendChild(nuevoNodo);
+                } else {
+                    // Per subelements, crear herramienta
+                    const nuevaHerramienta = document.createElement('div');
+                    nuevaHerramienta.className = 'herramienta';
+                    nuevaHerramienta.style.borderLeftColor = color;
+                    nuevaHerramienta.innerHTML = `
+                        <strong>${titulo}</strong>
+                        <p>${descripcion}</p>
+                        ${enlace ? `<a href="${enlace}" target="_blank">🔗 Obrir</a>` : ''}
+                    `;
+                    destino.appendChild(nuevaHerramienta);
+                }
+                
+                guardarEnLocalStorage(titulo, descripcion, categoria, enlace);
+                this.reset();
+                alert('Element afegit correctament!');
+            }
+        });
+
+        function guardarEnLocalStorage(titulo, descripcion, categoria, enlace) {
+            const elementos = JSON.parse(localStorage.getItem('iaElementos')) || [];
+            elementos.push({ titulo, descripcion, categoria, enlace, fecha: new Date().toISOString() });
+            localStorage.setItem('iaElementos', JSON.stringify(elementos));
+        }
+
+        function cargarElementosGuardados() {
+            const elementos = JSON.parse(localStorage.getItem('iaElementos')) || [];
+            elementos.forEach(elem => {
+                // Recrear elements guardats (simplificat)
+                console.log('Element guardat:', elem);
+            });
+        }
+
+        // Inicialitzar
+        document.addEventListener('DOMContentLoaded', function() {
+            crearConexiones();
+            cargarElementosGuardados();
+            
+            window.addEventListener('resize', crearConexiones);
+        });
+    </script>
+</body>
+</html>
